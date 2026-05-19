@@ -162,7 +162,7 @@
             <SubTree
               ID="Pick April Tag Labeled Object"
               name="Pick April Tag Labeled Object"
-              _collapsed="true"
+              _collapsed="false"
             />
             <Control ID="Sequence" name="Retract" _collapsed="false">
               <!--Retract away from the grasp-->
@@ -178,6 +178,11 @@
                 ID="AddPoseStampedToVector"
                 input="{retract_pose}"
                 vector="{retract_path}"
+              />
+              <Action
+                ID="BreakpointSubscriber"
+                name="BreakpointSubscriber"
+                breakpoint_topic="/moveit_pro_breakpoint"
               />
               <Action
                 ID="PlanCartesianPath"
