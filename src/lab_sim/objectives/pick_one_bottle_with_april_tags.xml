@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root BTCPP_format="4" main_tree_to_execute="Pick One Bottle with April Tags">
+  <BehaviorTree
+    ID="Pick One Bottle with April Tags"
+    _description="Use fiducial markers to detect and pick a bottle"
+    _favorite="false"
+  >
+    <Control ID="Sequence" name="TopLevelSequence">
+      <SubTree ID="Open Gripper" name="Open Gripper" _collapsed="true" />
+      <SubTree ID="Look at Table" name="Look at Table" _collapsed="true" />
+      <SubTree ID="Clear Snapshot" name="Clear Snapshot" _collapsed="true" />
+      <SubTree
+        ID="Take Wrist Camera Snapshot"
+        name="Take Wrist Camera Snapshot"
+        _collapsed="true"
+      />
+      <SubTree
+        ID="Get Bottle Pose from AprilTag"
+        name="Get Bottle Pose from AprilTag"
+        _collapsed="true"
+        grasp_pose="{grasp_pose}"
+      />
+      <SubTree
+        ID="Pick from Pose"
+        name="Pick from Pose"
+        _collapsed="true"
+        approach_distance="0.1"
+        grasp_pose="{grasp_pose}"
+        retract_xyz="0;0;-0.1"
+      />
+    </Control>
+  </BehaviorTree>
+  <TreeNodesModel>
+    <SubTree ID="Pick One Bottle with April Tags">
+      <MetadataFields>
+        <Metadata runnable="true" />
+        <Metadata subcategory="Tutorials" />
+      </MetadataFields>
+      <inout_port name="" default="" />
+    </SubTree>
+  </TreeNodesModel>
+</root>
